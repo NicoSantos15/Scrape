@@ -1,5 +1,5 @@
 {
-  "name": "scraper-service",
+  "name": "@scrape/scraper-service",
   "version": "1.0.0",
   "description": "Scheduled web scraper service for product data collection",
   "private": true,

@@ -1,5 +1,5 @@
 {
-  "name": "scrape-server",
+  "name": "@scrape/api-server",
   "version": "1.0.0",
   "description": "Express backend server for product scraper",
   "main": "server.js",

@@ -152,9 +152,9 @@ const scrapeGamesmen = async () => {
         let pageNum = 1;
         let hasMorePages = true;
         const seenLinks = new Set(); // Track all products we've seen
-        let consecutiveEmptyPages = 0;
+        let pagesWith0Products = 0;
         
-        while (hasMorePages && pageNum <= 20) { // Safety limit of 20 pages
+        while (hasMorePages && pageNum <= 100) { // Safety limit of 100 pages
             const pageUrl = `https://www.gamesmen.com.au/toys/brand/marvel-universe?p=${pageNum}`;
             console.log(`📄 Loading page ${pageNum}: ${pageUrl}`);
             
@@ -169,28 +169,28 @@ const scrapeGamesmen = async () => {
 
                 const pageProducts = await extractPageProducts(page);
 
-                // Check for new products
-                let newProductCount = 0;
-                pageProducts.forEach((product) => {
-                    if (!seenLinks.has(product.link)) {
-                        seenLinks.add(product.link);
-                        products.push(product);
-                        newProductCount++;
-                    }
-                });
-
-                console.log(`✅ Page ${pageNum}: ${pageProducts.length} products, ${newProductCount} new`);
-                
-                if (newProductCount === 0) {
-                    consecutiveEmptyPages++;
-                    if (consecutiveEmptyPages >= 2) {
-                        console.log("📌 No new products found on last 2 pages, stopping pagination");
+                if (pageProducts.length === 0) {
+                    pagesWith0Products++;
+                    // If 3 consecutive pages have no products at all, we've likely reached the end
+                    if (pagesWith0Products >= 3) {
+                        console.log("📌 3 consecutive empty pages, stopping pagination");
                         hasMorePages = false;
                     } else {
+                        console.log(`⚠️ Page ${pageNum}: 0 products (${pagesWith0Products}/3 empty pages)`);
                         pageNum++;
                     }
                 } else {
-                    consecutiveEmptyPages = 0;
+                    pagesWith0Products = 0; // Reset counter if we find products
+                    // Add new products
+                    let newProductCount = 0;
+                    pageProducts.forEach((product) => {
+                        if (!seenLinks.has(product.link)) {
+                            seenLinks.add(product.link);
+                            products.push(product);
+                            newProductCount++;
+                        }
+                    });
+                    console.log(`✅ Page ${pageNum}: ${pageProducts.length} products, ${newProductCount} new`);
                     pageNum++;
                 }
                 

@@ -1,4 +1,5 @@
 const React = require("react");
+const SettingsPage = require("./components/SettingsPage");
 
 console.log("✅ App.js loaded!");
 
@@ -9,7 +10,8 @@ class App extends React.Component {
             jbhifiProducts: [],
             gamesmenProducts: [],
             loading: true,
-            error: null
+            error: null,
+            currentPage: "home"
         };
     }
 
@@ -53,12 +55,55 @@ class App extends React.Component {
     }
 
     render() {
-        const { jbhifiProducts, gamesmenProducts, loading, error } = this.state;
+        const { jbhifiProducts, gamesmenProducts, loading, error, currentPage } = this.state;
         const gridStyle = { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", gap: "15px", margin: "20px 0" };
+        const navStyle = { 
+            display: "flex", 
+            gap: "10px", 
+            marginBottom: "20px", 
+            padding: "10px", 
+            backgroundColor: "#333", 
+            borderRadius: "5px" 
+        };
+        const navButtonStyle = (isActive) => ({
+            padding: "8px 15px",
+            backgroundColor: isActive ? "#007bff" : "#555",
+            color: "white",
+            border: "none",
+            borderRadius: "5px",
+            cursor: "pointer",
+            fontSize: "14px"
+        });
 
+        // Show Settings page
+        if (currentPage === "settings") {
+            return React.createElement(
+                "div",
+                { style: { padding: "20px", backgroundColor: "#f5f5f5", minHeight: "100vh" } },
+                React.createElement("div", { style: navStyle },
+                    React.createElement("button", 
+                        { style: navButtonStyle(false), onClick: () => this.setState({ currentPage: "home" }) },
+                        "← Back to Home"
+                    )
+                ),
+                React.createElement(SettingsPage)
+            );
+        }
+
+        // Show home page with products
         return React.createElement(
             "div",
             { style: { padding: "20px", backgroundColor: "#f5f5f5", minHeight: "100vh" } },
+            React.createElement("div", { style: navStyle },
+                React.createElement("button", 
+                    { style: navButtonStyle(currentPage === "home"), onClick: () => this.setState({ currentPage: "home" }) },
+                    "🏠 Home"
+                ),
+                React.createElement("button",
+                    { style: navButtonStyle(currentPage === "settings"), onClick: () => this.setState({ currentPage: "settings" }) },
+                    "⚙️ Settings"
+                )
+            ),
             React.createElement("h1", null, "🛍️ Clearance Dashboard"),
             React.createElement("p", null, "Browse clearance products from top retailers"),
             
