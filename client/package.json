@@ -41,17 +41,12 @@
       "last 1 safari version"
     ]
   },
-  "description": "This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).",
-  "main": "OLD_database.js",
+  "description": "React frontend for product scraper application",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/NicoSantos15/Scripts.git"
+    "url": "git+https://github.com/NicoSantos15/Scrape.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/NicoSantos15/Scripts/issues"
-  }
+  "keywords": ["scraper", "react", "products"],
+  "author": "NicoSantos15",
+  "license": "MIT"
 }
