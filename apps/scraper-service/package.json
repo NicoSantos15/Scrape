@@ -1,0 +1,23 @@
+{
+  "name": "scraper-service",
+  "version": "1.0.0",
+  "description": "Scheduled web scraper service for product data collection",
+  "private": true,
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "scrape": "node src/scrape.js"
+  },
+  "keywords": ["scraper", "puppeteer", "scheduled"],
+  "author": "NicoSantos15",
+  "license": "MIT",
+  "dependencies": {
+    "puppeteer": "^21.1.1",
+    "pg": "^8.16.3",
+    "dotenv": "^16.6.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

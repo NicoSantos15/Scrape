@@ -1,0 +1,10 @@
+{
+  "name": "@scrape/shared-utils",
+  "version": "1.0.0",
+  "description": "Shared utilities for Scrape monorepo",
+  "private": true,
+  "main": "index.js",
+  "keywords": ["shared", "utils"],
+  "author": "NicoSantos15",
+  "license": "MIT"
+}

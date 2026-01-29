@@ -1,13 +1,21 @@
 {
-  "name": "scrape-app",
+  "name": "scrape",
   "version": "1.0.0",
-  "description": "Product scraper application - Scrapes prices from Gamesmen and JB Hi-Fi",
+  "description": "Product scraper - Monorepo with web client, API server, and scraper service",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
-    "dev": "concurrently \"cd server && npm start\" \"cd client && npm start\"",
-    "server": "cd server && npm start",
-    "client": "cd client && npm start"
+    "dev": "npm run dev --workspaces",
+    "dev:web": "npm --workspace=web-client run start",
+    "dev:api": "npm --workspace=api-server run start",
+    "dev:scraper": "npm --workspace=scraper-service run dev",
+    "build": "npm run build --workspaces",
+    "test": "npm test --workspaces"
   },
-  "keywords": ["scraper", "puppeteer", "react", "express"],
+  "keywords": ["scraper", "react", "express", "monorepo"],
   "author": "NicoSantos15",
   "license": "MIT",
   "repository": {
@@ -18,3 +26,4 @@
     "concurrently": "^8.2.2"
   }
 }
+
