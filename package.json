@@ -1,0 +1,13 @@
+{
+  "name": "scrape-app",
+  "version": "1.0.0",
+  "description": "Web scraping application with React frontend and Express backend",
+  "scripts": {
+    "dev": "concurrently \"cd server && npm start\" \"cd client && npm start\"",
+    "server": "cd server && npm start",
+    "client": "cd client && npm start"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
